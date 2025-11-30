@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cena Feminina do Rap Brasileiro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0b0b; /* preto profundo */
+      --card:#0f0f0f;
+      --text:#eaeaea;
+      --muted:#bdbdbd;
+      --accent:#ff2d95; /* rosa vibrante */
+      --glass: rgba(255,255,255,0.04);
+    }
+    *{box-sizing:border-box}
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      margin: 0;
+      background: linear-gradient(180deg, var(--bg) 0%, #050505 100%);
+      color: var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    header{
+      padding:36px 24px;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+    }
+    .brand{
+      display:flex;align-items:center;gap:16px
+    }
+    .logo{
+      width:64px;height:64px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#ff66b8);
+      display:flex;align-items:center;justify-content:center;font-weight:700;color:#111;font-size:20px;box-shadow:0 6px 20px rgba(255,45,149,0.12)
+    }
+    h1{margin:0;font-size:1.4rem}
+    .tag{color:var(--muted);font-size:0.9rem}
+
+    nav{display:flex;gap:18px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;font-weight:600}
+    nav a[href="#home"]{color:var(--text)}
+
+    .hero{
+      max-width:1200px;margin:28px auto 16px;padding:28px;border-radius:16px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      box-shadow: 0 10px 40px rgba(0,0,0,0.6);display:flex;gap:24px;align-items:center
+    }
+    .hero-left{flex:1}
+    .hero-right{width:380px}
+    .kicker{display:inline-block;padding:6px 10px;border-radius:999px;background:var(--glass);color:var(--muted);font-weight:600;font-size:0.85rem}
+    .intro{font-size:1rem;color:var(--text);margin-top:12px}
+    .lead{font-size:1.05rem;color:var(--muted);margin-top:10px}
+    .cta{display:inline-block;margin-top:18px;padding:12px 18px;border-radius:10px;background:transparent;border:2px solid var(--accent);color:var(--accent);font-weight:700;text-decoration:none}
+
+    /* grid */
+    .container{max-width:1200px;margin:24px auto;padding:0 20px}
+    .grid{display:grid;grid-template-columns:1fr 380px;gap:24px}
+
+    /* main */
+    main .card{background:var(--card);padding:20px;border-radius:14px;border:1px solid rgba(255,255,255,0.03)}
+    h2{margin:0 0 8px 0;font-size:1.2rem;color:var(--text)}
+    p{color:var(--muted);margin:0 0 12px 0}
+
+    /* artist gallery */
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+    .artist{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:10px;border-radius:12px;display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center}
+    .artist img{width:100%;height:160px;object-fit:cover;border-radius:10px}
+    .artist h3{margin:0;font-size:1rem}
+    .artist p{font-size:0.85rem;color:var(--muted)}
+
+    /* sidebar */
+    aside .card{position:sticky;top:28px}
+    .photo-slot{height:220px;border-radius:12px;background:linear-gradient(135deg, rgba(255,45,149,0.06), rgba(255,45,149,0.02));display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:700}
+
+    /* large responsive gallery */
+    .big-gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}
+    .big-gallery img{width:100%;height:320px;object-fit:cover;border-radius:12px}
+
+    footer{max-width:1200px;margin:36px auto 80px;padding:20px;text-align:center;color:var(--muted)}
+
+    /* accents */
+    .accent{color:var(--accent)}
+    .chip{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(255,45,149,0.08);color:var(--accent);font-weight:700}
+
+    /* responsive */
+    @media (max-width:1000px){.grid{grid-template-columns:1fr}.hero-right{display:none}.gallery{grid-template-columns:repeat(2,1fr)}.big-gallery{grid-template-columns:1fr}}
+    @media (max-width:600px){.gallery{grid-template-columns:1fr}.logo{width:48px;height:48px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">RF</div>
+      <div>
+        <h1>Cena Feminina do Rap</h1>
+        <div class="tag">Voz, Resistência e Cultura Urbana</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#home">Início</a>
+      <a href="#artistas">Artistas</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#sobre">Sobre</a>
+    </nav>
+  </header>
+
+  <section class="hero container" id="home">
+    <div class="hero-left">
+      <span class="kicker">Especial</span>
+      <h2 style="margin-top:12px">A Cena Feminina do Rap Brasileiro — Força, Coragem e Criação</h2>
+      <p class="intro">Um espaço dedicado às mulheres que moldam a cena do rap no Brasil: MCs, produtoras, DJs e ativistas que usam a música para transformar realidades.</p>
+      <p class="lead">Com design escuro e detalhes em rosa, este site dá destaque ao conteúdo visual — fotos, capas, flyers e vídeos — mantendo a estética da cultura urbana.</p>
+      <a class="cta" href="#artistas">Conheça as artistas</a>
+    </div>
+    <div class="hero-right">
+      <div class="photo-slot">Espaço para Foto / Vídeo</div>
+      <p style="margin-top:10px;color:var(--muted);font-size:0.9rem">Coloque aqui um clipe, poster ou foto em destaque.</p>
+    </div>
+  </section>
+
+<section class="conclusao bg-black text-gray-200 py-12 px-6">
+  <h2 class="text-3xl font-bold text-pink-500 mb-6">Conclusão: O Poder das Mulheres no Rap</h2>
+  <p class="mb-4">As mulheres no rap brasileiro não apenas ocupam um espaço, elas moldam o futuro do gênero. Cada artista mencionada — Negra Li, Slipmami, Economia, Duquesa, A Julia Costa, MC Luanna, N.I.N.A, Expressão Feminina, Dina Di, Afeny, Tasha & Tracie — contribuiu para abrir trilhas onde antes havia silêncio ou invisibilidade. Suas vozes ecoam resistência, autoestima, denúncia e liberdade.</p>
+  <p class="mb-4">Elas desafiaram um cenário historicamente dominado por homens e provaram que o rap é também um território feminino, plural e revolucionário. A cada faixa lançada, show realizado ou discurso compartilhado, elas transformam vidas, influenciam gerações e reforçam a importância da representatividade nas artes.</p>
+  <p class="mb-4">Mais do que artistas, elas são líderes culturais. São espelhos para meninas que hoje sonham em pegar o microfone e traduzir suas vivências em versos. A presença delas é urgência, cura e ruptura — e o rap brasileiro só alcança sua verdadeira potência quando suas vozes são ouvidas e celebradas.</p>
+</section>
+
+  <div class="container">
+    <div class="grid">
+      <main>
+        <div class="card">
+          <h2 id="artistas">Artistas em destaque</h2>
+          <p>Algumas vozes importantes da cena atual — mulheres que ocupam o microfone e os espaços públicos com potência.</p>
+
+          <div class="gallery">
+            <!-- Cada bloco abaixo é fácil de substituir pela foto real -->
+            <div class="artist">
+              <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=60" alt="Negra Li">
+              <h3>Negra Li</h3>
+              <p>Rainha do rap e R&B com trajetória e ativismo.</p>
+            </div>
+
+            <div class="artist">
+              <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=60" alt="Slipmami">
+              <h3>Slipmami</h3>
+              <p>Beatmaker / MC — som experimental e letras fortes.</p>
+            </div>
+
+            <div class="artist">
+              <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=800&q=60" alt="MC Soffia">
+              <h3>MC Soffia</h3>
+              <p>Rapper jovem e influente, conhecida por letras sobre empoderamento e identidade negra.</p>
+            </div>
+
+            <div class="artist">
+              <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=60" alt="Duquesa">
+              <h3>Duquesa</h3>
+              <p>Presença forte no circuito independente.</p>
+            </div>
+
+            <div class="artist">
+              <img src="https://images.unsplash.com/photo-1524503033411-c9566986fc8f?auto=format&fit=crop&w=800&q=60" alt="A Julia Costa">
+              <h3>A Julia Costa</h3>
+              <p>Nova geração com identidade própria e atitude.</p>
+            </div>
+
+            <div class="artist">
+              <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=60" alt="Outras">
+              <h3>Outras vozes</h3>
+              <p>MCs, produtoras e DJs emergentes do país.</p>
+            </div>
+          </div>
+
+          <h2 style="margin-top:18px">Referências do rap</h2>
+          <p>O site reserva espaço para capas de álbuns, letras, flyers e sample breaks — elementos visuais essenciais que conectam a estética do rap às histórias das artistas.</p>
+
+          <div class="big-gallery" id="galeria">
+            <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=1200&q=60" alt="Show 1">
+            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1200&q=60" alt="Show 2">
+          </div>
+
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h2>Por que é importante?</h2>
+          <p>A presença feminina no rap amplia a diversidade de narrativas, questiona estruturas de poder e cria redes de apoio cultural. A escuta ativa de suas músicas e a visibilidade em plataformas reforçam novos caminhos na indústria musical.</p>
+        </div>
+
+      </main>
+
+      <aside>
+        <div class="card">
+          <h2>Foto em destaque</h2>
+          <div class="photo-slot">Arraste/salve a foto aqui</div>
+          <p style="margin-top:12px;color:var(--muted)">Use este espaço para colocar uma foto-ícone: capa de single, retrato promocional ou still de vídeo.</p>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h2>Tags & Estilos</h2>
+          <p><span class="chip">Conscientização</span> <span class="chip" style="margin-left:8px">Empoderamento</span> <span class="chip" style="margin-left:8px">Batidas</span></p>
+
+          <h2 style="margin-top:12px">Redes</h2>
+          <p style="color:var(--muted)">Instagram • YouTube • Bandcamp • SoundCloud</p>
+        </div>
+
+      </aside>
+    </div>
+
+  </div>
+
+  <footer>
+    © 2025 — Cena Feminina do Rap Brasileiro • Design preto com detalhes rosa • Espaço preparado para fotos e material visual.
+  </footer>
+    
+<section class="bio bg-black text-gray-200 py-12 px-6">
+  <h2 class="text-3xl font-bold text-pink-500 mb-6">Referências do Rap Feminino</h2>
+  <p class="mb-8">A força das mulheres no rap está em como cada uma transformou o cenário, abrindo portas, denunciando injustiças e ampliando a representatividade. MC Luanna, N.I.N.A, Expressão Feminina, Dina Di, Afeny e Tasha & Tracie são pilares dessa evolução.</p>
+
+  <div class="space-y-8">
+    <div>
+      <h3 class="text-xl font-semibold text-pink-400">MC Luanna</h3>
+      <p>MC Luanna mistura rap, trap e funk, abordando autoestima, liberdade feminina e sensualidade. Sua presença fortalece o trap feminino e inspira novas artistas.</p>
+    </div>
+    <div>
+      <h3 class="text-xl font-semibold text-pink-400">N.I.N.A</h3>
+      <p>N.I.N.A traz uma estética afrofuturista e letras profundas sobre identidade, ancestralidade e espiritualidade. Sua abordagem ampliou o campo artístico do rap nacional.</p>
+    </div>
+    <div>
+      <h3 class="text-xl font-semibold text-pink-400">Expressão Feminina</h3>
+      <p>Um dos grupos mais importantes dos anos 2000, conhecido por letras diretas sobre machismo, desigualdade e resistência. Elas abriram caminho para gerações futuras.</p>
+    </div>
+    <div>
+      <h3 class="text-xl font-semibold text-pink-400">Dina Di</h3>
+      <p>Rainha do Rap Nacional, Dina Di foi pioneira ao abordar violência policial, pobreza e a realidade das mulheres negras. Seu legado continua vivo e essencial.</p>
+    </div>
+    <div>
+      <h3 class="text-xl font-semibold text-pink-400">Afeny</h3>
+      <p>Afeny é referência no rap independente, com letras afiadas sobre empoderamento, resistência e identidade feminina no hip‑hop contemporâneo.</p>
+    </div>
+    <div>
+      <h3 class="text-xl font-semibold text-pink-400">Tasha & Tracie</h3>
+      <p>As gêmeas revolucionaram o rap e a moda periférica. Suas letras tratam de negritude, autoestima e independência, gerando enorme impacto cultural.</p>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
